@@ -327,7 +327,7 @@ async function failuresAndRetry() {
   const item = await reader(target, { noSigner: true, declineOnce: true });
   await item.post("Retry once");
   const retry = item.panel.locator("[type=submit]");
-  await item.panel.getByText("重试发送", { exact: true }).waitFor();
+  await item.panel.getByText("重新发送", { exact: true }).waitFor();
   assert(await item.panel.locator("[data-identity]").isDisabled());
   assert(await item.panel.locator("textarea").evaluate(e => e.readOnly));
   await retry.click();
